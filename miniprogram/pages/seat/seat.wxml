@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="header">
+    <text class="title">选择座位</text>
+    <text class="tip" wx:if="{{mySeat}}">您已选择 {{mySeat}} 号座位</text>
+    <text class="tip" wx:else>点击空座位进行选择</text>
+  </view>
+
+  <view class="table-wrapper">
+    <round-table 
+      members="{{members}}"
+      seat-count="{{seatCount}}"
+      selected-seat="{{selectedSeat}}"
+      my-seat="{{mySeat}}"
+      current-user-id="{{currentUserId}}"
+      bind:select="onSeatTap"
+    />
+  </view>
+
+  <view class="legend">
+    <view class="legend-item">
+      <view class="legend-dot available"></view>
+      <text>可选</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot occupied"></view>
+      <text>已占</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot selected"></view>
+      <text>已选</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot mine"></view>
+      <text>我的</text>
+    </view>
+  </view>
+
+  <view class="action-section" wx:if="{{!mySeat && !isLocked}}">
+    <van-button type="default" bindtap="randomAssign">随机分配</van-button>
+    <van-button type="primary" bindtap="confirmSeat">确认选座</van-button>
+  </view>
+
+  <view class="action-section" wx:if="{{mySeat}}">
+    <van-button type="info" block bindtap="goBack">返回</van-button>
+  </view>
+
+  <view class="locked-tip" wx:if="{{isLocked}}">
+    <text>已锁定，不可更改座位</text>
+  </view>
+</view>
+
+<van-toast id="van-toast" />

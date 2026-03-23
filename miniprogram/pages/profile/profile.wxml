@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="user-section" wx:if="{{isLoggedIn}}">
+    <image src="{{userInfo.avatarUrl}}" class="avatar" />
+    <text class="nickname">{{userInfo.nickName}}</text>
+  </view>
+  <view class="user-section" wx:else bindtap="goToLogin">
+    <view class="avatar-placeholder">
+      <text>点击登录</text>
+    </view>
+    <text class="nickname">未登录</text>
+  </view>
+
+  <view class="current-table" wx:if="{{currentTable}}" bindtap="goToCurrentTable">
+    <view class="table-info">
+      <text class="label">当前餐桌</text>
+      <text class="room-code">{{currentTable.roomCode}}</text>
+    </view>
+    <view class="table-status">
+      <text class="status-badge">{{statusText}}</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="clearCache">
+      <text class="menu-text">清除缓存</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <van-button type="danger" block bindtap="onLogout">退出登录</van-button>
+  </view>
+</view>
+
+<van-toast id="van-toast" />

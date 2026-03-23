@@ -1,0 +1,125 @@
+.result-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  margin-bottom: 12px;
+}
+
+.result-card.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.result-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-card.decrease {
+  border-left: 4px solid var(--color-success);
+}
+
+.result-card.increase {
+  border-left: 4px solid var(--color-danger);
+}
+
+.member-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.coin-tag { 
+  background: rgba(255, 215, 0, 0.2); 
+  color: #B8860B; 
+}
+
+.decrease-tag { 
+  background: rgba(76, 217, 100, 0.1); 
+  color: var(--color-success); 
+}
+
+.increase-tag { 
+  background: rgba(255, 59, 48, 0.1); 
+  color: var(--color-danger); 
+}
+
+.amount-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.base-amount {
+  font-size: 10px;
+  color: var(--text-placeholder);
+  text-decoration: line-through;
+}
+
+.adjust-amount {
+  font-size: 12px;
+}
+
+.adjust-amount.decrease { 
+  color: var(--color-success); 
+}
+
+.adjust-amount.increase { 
+  color: var(--color-danger); 
+}
+
+.final-amount {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.status-section {
+  margin-left: 12px;
+}
+
+.paid {
+  font-size: 12px;
+  color: var(--color-success);
+}
+
+.unpaid {
+  font-size: 12px;
+  color: var(--text-placeholder);
+}

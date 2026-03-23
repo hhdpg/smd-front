@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="header">
+    <text class="title">投金币</text>
+    <text class="subtitle">金币数量决定金额幅度，不决定增减方向</text>
+  </view>
+
+  <view class="coin-section">
+    <view class="coins-display">
+      <view 
+        wx:for="{{[0,1,2,3,4]}}" 
+        wx:key="index"
+        class="coin {{index < coins ? 'active' : ''}} {{animating && index === coins - 1 ? 'bounce' : ''}}"
+      >
+        <text class="coin-icon">🪙</text>
+      </view>
+    </view>
+
+    <view class="coin-controls">
+      <view class="control-btn minus" bindtap="decrease">
+        <text>-</text>
+      </view>
+      <view class="control-value">
+        <text>{{coins}}</text>
+      </view>
+      <view class="control-btn plus" bindtap="increase">
+        <text>+</text>
+      </view>
+    </view>
+
+    <slider 
+      class="coin-slider"
+      min="0" 
+      max="5" 
+      value="{{coins}}"
+      block-size="28"
+      activeColor="#FF9500"
+      backgroundColor="#FFD280"
+      bindchange="onCoinChange"
+    />
+
+    <view class="slider-labels">
+      <text>0颗</text>
+      <text>5颗</text>
+    </view>
+  </view>
+
+  <view class="info-card">
+    <view class="info-item">
+      <text class="info-label">金币作用</text>
+      <text class="info-value">决定金额幅度</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">增减方向</text>
+      <text class="info-value">系统随机分配</text>
+    </view>
+  </view>
+
+  <view class="tip-section">
+    <text class="tip-title">💡 投币说明</text>
+    <text class="tip-text">• 0金币：只付人均金额，不参与增减</text>
+    <text class="tip-text">• 1-5金币：金币越多，金额变化越大</text>
+    <text class="tip-text">• 增减方向由系统随机决定，与金币数量无关</text>
+  </view>
+
+  <view class="status-section" wx:if="{{hasVoted}}">
+    <view class="voted-badge">
+      <text>✓ 已投 {{myCoins}} 颗金币</text>
+    </view>
+  </view>
+
+  <view class="action-section" wx:if="{{!isLocked}}">
+    <van-button type="default" bindtap="skipVote">跳过(默认1币)</van-button>
+    <van-button type="primary" bindtap="confirmVote">确认投币</van-button>
+  </view>
+
+  <view class="locked-tip" wx:if="{{isLocked}}">
+    <text>已锁定，不可更改投币</text>
+  </view>
+</view>
+
+<van-toast id="van-toast" />

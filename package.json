@@ -1,0 +1,15 @@
+{
+  "name": "dinner-split",
+  "version": "1.0.0",
+  "description": "聚餐买单助手微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "dev": "echo '请在微信开发者工具中打开项目'"
+  },
+  "dependencies": {
+    "@vant/weapp": "^1.11.6",
+    "mobx-miniprogram": "^4.13.2",
+    "mobx-miniprogram-bindings": "^2.1.5"
+  },
+  "devDependencies": {}
+}

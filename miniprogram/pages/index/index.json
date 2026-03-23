@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "聚餐买单助手",
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-slider": "@vant/weapp/slider/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

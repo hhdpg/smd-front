@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "结算结果",
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-progress": "@vant/weapp/progress/index",
+    "result-card": "/components/result-card/result-card"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "投金币",
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "coin-picker": "/components/coin-picker/coin-picker"
+  }
+}

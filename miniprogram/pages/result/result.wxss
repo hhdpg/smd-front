@@ -1,0 +1,326 @@
+.container {
+  min-height: 100vh;
+  background: var(--bg-color);
+  padding-bottom: 200px;
+}
+
+.header {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  padding: 30px 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.total-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.total-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.total-amount {
+  font-size: 36px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.discount-info {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4px;
+}
+
+.result-list {
+  padding: 16px;
+}
+
+.result-item {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.result-item.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.result-item.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-item.decrease {
+  border-left: 4px solid var(--color-success);
+}
+
+.result-item.increase {
+  border-left: 4px solid var(--color-danger);
+}
+
+.member-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.coin-tag { background: rgba(255, 215, 0, 0.2); color: #B8860B; }
+.decrease-tag { background: rgba(76, 217, 100, 0.1); color: var(--color-success); }
+.increase-tag { background: rgba(255, 59, 48, 0.1); color: var(--color-danger); }
+
+.amount-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.base-amount {
+  font-size: 10px;
+  color: var(--text-placeholder);
+  text-decoration: line-through;
+}
+
+.adjust-amount {
+  font-size: 12px;
+}
+
+.adjust-amount.decrease { color: var(--color-success); }
+.adjust-amount.increase { color: var(--color-danger); }
+
+.final-amount {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.pay-status {
+  margin-left: 12px;
+}
+
+.paid {
+  font-size: 12px;
+  color: var(--color-success);
+}
+
+.unpaid {
+  font-size: 12px;
+  color: var(--text-placeholder);
+}
+
+.my-result {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 16px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.my-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.my-amount {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.my-amount.decrease { color: var(--color-success); }
+.my-amount.increase { color: var(--color-danger); }
+
+.my-result-detail {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.pay-action {
+  margin-top: 8px;
+}
+
+.admin-section {
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.progress-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.progress-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.progress-count {
+  font-size: 14px;
+  color: var(--primary-color);
+}
+
+.progress-bar {
+  height: 8px;
+  background: var(--border-light);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--color-success));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.member-pay-list {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.member-pay-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.member-pay-item:last-child {
+  border-bottom: none;
+}
+
+.member-pay-item.paid {
+  opacity: 0.6;
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+
+.member-name {
+  flex: 1;
+  font-size: 14px;
+}
+
+.member-amount {
+  font-size: 14px;
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+.member-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.admin-actions {
+  margin-top: 16px;
+}
+
+.payment-code-modal {
+  padding: 24px;
+  text-align: center;
+  width: 280px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.payment-qrcode {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 16px;
+}
+
+.payment-amount {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.payment-tip {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 20px;
+}

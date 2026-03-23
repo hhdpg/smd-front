@@ -1,0 +1,88 @@
+.container {
+  min-height: 100vh;
+  background: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 20px;
+  text-align: center;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-primary);
+  display: block;
+}
+
+.tip {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  display: block;
+}
+
+.table-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: auto;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+  background: #fff;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-dot.available { 
+  background: #f5f5f5; 
+  border: 1px solid #ddd; 
+}
+
+.legend-dot.occupied { 
+  background: var(--text-secondary); 
+}
+
+.legend-dot.selected { 
+  background: var(--primary-color); 
+}
+
+.legend-dot.mine { 
+  background: var(--color-success); 
+}
+
+.action-section {
+  padding: 16px;
+  background: #fff;
+  display: flex;
+  gap: 12px;
+}
+
+.locked-tip {
+  padding: 16px;
+  background: rgba(255, 59, 48, 0.1);
+  text-align: center;
+  color: var(--color-danger);
+  font-size: 14px;
+}

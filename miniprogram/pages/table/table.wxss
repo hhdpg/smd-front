@@ -1,0 +1,178 @@
+.container {
+  min-height: 100vh;
+  background: var(--bg-color);
+  padding-bottom: 200px;
+}
+
+.header {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  padding: 40px 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.room-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.room-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.room-code {
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 4px;
+}
+
+.copy-tip {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+}
+
+.status-waiting { background: rgba(255, 255, 255, 0.3); color: #fff; }
+.status-selecting_seat { background: var(--color-info); color: #fff; }
+.status-voting { background: var(--color-warning); color: #fff; }
+.status-locked { background: var(--color-danger); color: #fff; }
+.status-finished { background: var(--color-success); color: #fff; }
+
+.info-card {
+  background: #fff;
+  margin: -20px 16px 16px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+}
+
+.info-item {
+  width: 50%;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.info-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.section {
+  background: #fff;
+  margin: 16px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.member-count-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.action-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 16px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.status-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-tip {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 12px 0;
+}
+
+.bottom-actions {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  gap: 12px;
+}
+
+.modal-content {
+  padding: 24px;
+  width: 280px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.applicant-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.applicant-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.applicant-name {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.approval-tip {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 16px;
+}

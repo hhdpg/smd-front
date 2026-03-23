@@ -1,0 +1,123 @@
+<view class="container">
+  <view class="header">
+    <view class="room-info">
+      <text class="room-label">房间号</text>
+      <text class="room-code" bindtap="copyRoomCode">{{roomCode}}</text>
+      <text class="copy-tip">点击复制</text>
+    </view>
+    <view class="status-badge status-{{status}}">
+      <text>{{statusText}}</text>
+    </view>
+  </view>
+
+  <view class="info-card">
+    <view class="info-item">
+      <text class="info-label">调节百分比</text>
+      <text class="info-value">{{discountRate}}%</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">当前人数</text>
+      <text class="info-value">{{memberCount}}人</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">已选座</text>
+      <text class="info-value">{{selectedSeatCount}}/{{memberCount}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">已投币</text>
+      <text class="info-value">{{votedCount}}/{{memberCount}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">成员列表</text>
+      <text class="member-count-text">{{memberCount}}人</text>
+    </view>
+    <member-list 
+      members="{{members}}" 
+      admin-id="{{tableInfo.currentAdminId}}"
+      is-admin="{{isAdmin}}"
+      show-kick="{{false}}"
+    />
+  </view>
+
+  <view class="action-section">
+    <view wx:if="{{status === 'waiting'}}" class="status-actions">
+      <text class="status-tip">等待成员加入...</text>
+      <van-button wx:if="{{isAdmin}}" type="primary" block bindtap="startSelectingSeats">
+        开启选座 (至少2人)
+      </van-button>
+    </view>
+
+    <view wx:if="{{status === 'selecting_seat'}}" class="status-actions">
+      <van-button type="primary" block bindtap="goToSeatPage">
+        前往选座
+      </van-button>
+      <van-button wx:if="{{isAdmin}}" type="info" block bindtap="startVoting">
+        所有人已选座，开始投币
+      </van-button>
+    </view>
+
+    <view wx:if="{{status === 'voting'}}" class="status-actions">
+      <van-button type="primary" block bindtap="goToCoinsPage">
+        前往投币
+      </van-button>
+      <van-button wx:if="{{isAdmin}}" type="warning" block bindtap="toggleLock">
+        {{isLocked ? '解锁' : '锁定'}}
+      </van-button>
+      <van-button wx:if="{{isAdmin && isLocked}}" type="info" block bindtap="showInputAmountModal">
+        结束用餐，输入金额
+      </van-button>
+    </view>
+
+    <view wx:if="{{status === 'locked'}}" class="status-actions">
+      <text class="status-tip">已锁定，等待管理员结束用餐</text>
+      <van-button wx:if="{{isAdmin}}" type="info" block bindtap="showInputAmountModal">
+        结束用餐，输入金额
+      </van-button>
+    </view>
+
+    <view class="bottom-actions">
+      <van-button type="default" block bindtap="leaveTable">
+        退出餐桌
+      </van-button>
+      <van-button wx:if="{{isAdmin}}" type="danger" block bindtap="dissolveTable">
+        解散餐桌
+      </van-button>
+    </view>
+  </view>
+</view>
+
+<van-popup show="{{showInputModal}}" round closeable bind:close="hideInputModal">
+  <view class="modal-content">
+    <text class="modal-title">输入餐费金额</text>
+    <van-field
+      value="{{totalAmount}}"
+      type="digit"
+      placeholder="请输入实际餐费金额"
+      bind:change="onAmountInput"
+    />
+    <view class="modal-actions">
+      <van-button type="default" bindtap="hideInputModal">取消</van-button>
+      <van-button type="primary" bindtap="finishTable">确认结算</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<van-popup show="{{showApprovalModal}}" round>
+  <view class="modal-content">
+    <text class="modal-title">加入申请</text>
+    <view class="applicant-info">
+      <image src="{{applicant.avatarUrl}}" class="applicant-avatar" />
+      <text class="applicant-name">{{applicant.nickName}}</text>
+    </view>
+    <text class="approval-tip">是否同意该成员加入餐桌？</text>
+    <view class="modal-actions">
+      <van-button type="default" bindtap="onRejectJoin">拒绝</van-button>
+      <van-button type="primary" bindtap="onApproveJoin">同意</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<van-toast id="van-toast" />

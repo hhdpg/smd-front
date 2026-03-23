@@ -1,0 +1,31 @@
+<view class="round-table-container" style="{{containerStyle}}">
+  <view class="table-center">
+    <view class="table-surface">
+      <text class="table-icon">🍽</text>
+    </view>
+  </view>
+  
+  <view 
+    wx:for="{{seats}}" 
+    wx:key="seatNumber"
+    class="seat-item {{item.selected ? 'selected' : ''}} {{item.isMySeat ? 'my-seat' : ''}} {{item.direction ? 'direction-' + item.direction : ''}} {{item.isOccupied ? 'occupied' : ''}}"
+    style="{{item.style}}"
+    bindtap="onSeatTap"
+    data-seat="{{item}}"
+  >
+    <view class="seat-avatar">
+      <image 
+        wx:if="{{item.userInfo}}" 
+        src="{{item.userInfo.avatarUrl}}" 
+        mode="aspectFill"
+      />
+      <text wx:else class="seat-placeholder">?</text>
+    </view>
+    <text class="seat-number">{{item.seatNumber}}</text>
+    <text wx:if="{{item.userInfo}}" class="seat-name">{{item.userInfo.nickName}}</text>
+    <view wx:if="{{item.direction}}" class="seat-result">
+      <text class="direction-icon">{{item.direction === 'decrease' ? '↓' : '↑'}}</text>
+      <text class="direction-amount">¥{{item.adjustmentAmount}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<view class="container">
+  <view class="header">
+    <text class="title">结算结果</text>
+    <view class="total-info">
+      <text class="total-label">总金额</text>
+      <text class="total-amount">¥{{totalAmount}}</text>
+      <text class="discount-info">调节比例 {{discountRate}}%</text>
+    </view>
+  </view>
+
+  <view class="result-list">
+    <view 
+      wx:for="{{settlements}}" 
+      wx:key="userId"
+      class="result-item {{item.direction}} {{revealIndex > index ? 'revealed' : 'hidden'}}"
+    >
+      <view class="member-info">
+        <image src="{{item.avatarUrl}}" class="avatar" />
+        <view class="info">
+          <text class="name">{{item.nickName}}</text>
+          <view class="tags">
+            <text class="tag coin-tag">{{item.coins}}币</text>
+            <text class="tag {{item.direction === 'decrease' ? 'decrease-tag' : 'increase-tag'}}">
+              {{item.direction === 'decrease' ? '↓减免' : item.direction === 'increase' ? '↑增加' : '无变化'}}
+            </text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="amount-info">
+        <text class="base-amount">基础 ¥{{item.baseAmount}}</text>
+        <text class="adjust-amount {{item.direction}}">
+          {{item.adjustmentAmount >= 0 ? '+' : ''}}{{item.adjustmentAmount}}
+        </text>
+        <text class="final-amount">¥{{item.finalAmount}}</text>
+      </view>
+      
+      <view class="pay-status">
+        <text wx:if="{{item.isPaid}}" class="paid">✓ 已转账</text>
+        <text wx:else class="unpaid">待转账</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="my-result" wx:if="{{mySettlement}}">
+    <view class="my-result-header">
+      <text>我的应付</text>
+      <text class="my-amount {{mySettlement.direction}}">¥{{mySettlement.finalAmount}}</text>
+    </view>
+    <view class="my-result-detail">
+      <text>基础金额: ¥{{mySettlement.baseAmount}}</text>
+      <text>{{mySettlement.direction === 'decrease' ? '减免' : '增加'}}: {{mySettlement.adjustmentAmount >= 0 ? '+' : ''}}{{mySettlement.adjustmentAmount}}</text>
+    </view>
+    
+    <view class="pay-action" wx:if="{{!mySettlement.isPaid}}">
+      <van-button type="primary" block bindtap="confirmPay">
+        立即转账 ¥{{mySettlement.finalAmount}}
+      </van-button>
+    </view>
+    <view class="pay-action" wx:else>
+      <van-button type="info" disabled block>已转账</van-button>
+    </view>
+  </view>
+
+  <view class="admin-section" wx:if="{{isAdmin}}">
+    <view class="progress-card">
+      <view class="progress-header">
+        <text class="progress-title">收款进度</text>
+        <text class="progress-count">{{paidCount}}/{{settlements.length}}</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{paidCount / settlements.length * 100}}%"></view>
+      </view>
+      <view class="progress-info">
+        <text>已收: ¥{{totalPaid}}</text>
+        <text>待收: ¥{{totalAmount - totalPaid}}</text>
+      </view>
+    </view>
+
+    <view class="member-pay-list">
+      <view 
+        wx:for="{{settlements}}" 
+        wx:key="userId"
+        class="member-pay-item {{item.isPaid ? 'paid' : 'unpaid'}}"
+        bindtap="markAsPaid"
+        data-user-id="{{item.userId}}"
+      >
+        <image src="{{item.avatarUrl}}" class="avatar-sm" />
+        <text class="member-name">{{item.nickName}}</text>
+        <text class="member-amount">¥{{item.finalAmount}}</text>
+        <text class="member-status">{{item.isPaid ? '✓' : '待确认'}}</text>
+      </view>
+    </view>
+
+    <view class="admin-actions">
+      <van-button type="danger" block bindtap="dissolveTable">解散餐桌</van-button>
+    </view>
+  </view>
+</view>
+
+<van-popup show="{{showPaymentCodeModal}}" round closeable bind:close="hidePaymentCodeModal">
+  <view class="payment-code-modal">
+    <text class="modal-title">请扫码转账</text>
+    <image src="{{adminPaymentInfo.qrCodeUrl}}" class="payment-qrcode" mode="aspectFit" />
+    <text class="payment-amount">转账金额: ¥{{mySettlement.finalAmount}}</text>
+    <text class="payment-tip">请使用微信扫描上方二维码完成转账</text>
+    <van-button type="primary" block bindtap="hidePaymentCodeModal">我已转账</van-button>
+  </view>
+</van-popup>
+
+<van-toast id="van-toast" />

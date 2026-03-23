@@ -1,0 +1,179 @@
+<view class="container">
+  <view class="header">
+    <view class="header-top">
+      <view class="logo">
+        <text class="logo-icon">🍽</text>
+        <text class="logo-text">聚餐买单助手</text>
+      </view>
+      <view class="profile-entry" bindtap="goToProfile">
+        <text>{{isLoggedIn ? '👤' : '登录'}}</text>
+      </view>
+    </view>
+    <text class="slogan">欢乐聚餐 趣味买单</text>
+  </view>
+
+  <view class="login-section">
+    <view class="avatar-wrapper {{isLoggedIn ? 'logged-in' : ''}}">
+      <image 
+        wx:if="{{isLoggedIn && userInfo}}" 
+        src="{{userInfo.avatarUrl}}" 
+        class="avatar"
+      />
+      <button 
+        wx:else 
+        class="avatar-login-btn" 
+        open-type="chooseAvatar" 
+        bindchooseavatar="onChooseAvatar"
+      >
+        <image wx:if="{{tempAvatarUrl}}" src="{{tempAvatarUrl}}" class="avatar" />
+        <text wx:else class="avatar-placeholder">点击登录</text>
+      </button>
+    </view>
+    <view wx:if="{{!isLoggedIn && tempAvatarUrl}}" class="nickname-input-wrapper">
+      <input 
+        type="nickname" 
+        class="nickname-input" 
+        placeholder="请输入昵称" 
+        bindblur="onNicknameInput"
+        bindconfirm="onNicknameConfirm"
+      />
+    </view>
+    <text class="login-tip">{{isLoggedIn ? userInfo.nickName : '一键登录，开启趣味买单'}}</text>
+  </view>
+
+  <view class="action-section">
+    <van-button 
+      type="primary" 
+      block 
+      round 
+      custom-class="action-btn"
+      bindtap="showCreateModal"
+    >
+      ✨ 创建餐桌
+    </van-button>
+    <van-button 
+      type="default" 
+      block 
+      round 
+      custom-class="action-btn secondary"
+      bindtap="showJoinModal"
+    >
+      🔗 加入餐桌
+    </van-button>
+  </view>
+
+  <view class="decoration">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+  </view>
+</view>
+
+<van-popup 
+  show="{{showCreateModal}}" 
+  round 
+  closeable
+  custom-class="modal-popup"
+  bind:close="hideCreateModal"
+>
+  <view class="modal-content">
+    <text class="modal-title">创建新餐桌</text>
+    
+    <view class="rate-section">
+      <text class="rate-label">调节百分比</text>
+      <view class="rate-display">
+        <text class="rate-value">{{discountRate}}%</text>
+      </view>
+      <van-slider 
+        value="{{discountRate}}" 
+        min="0" 
+        max="50"
+        active-color="#FF9500"
+        bind:change="onRateChange"
+      />
+      <view class="rate-labels">
+        <text>0%</text>
+        <text>50%</text>
+      </view>
+    </view>
+    
+    <text class="rate-tip">最低需要 2 人参与</text>
+    
+    <view class="modal-actions">
+      <van-button 
+        type="default" 
+        round 
+        custom-class="modal-btn"
+        bindtap="hideCreateModal"
+      >
+        取消
+      </van-button>
+      <van-button 
+        type="primary" 
+        round 
+        custom-class="modal-btn"
+        bindtap="createTable"
+      >
+        确认创建
+      </van-button>
+    </view>
+  </view>
+</van-popup>
+
+<van-popup 
+  show="{{showJoinModal}}" 
+  round 
+  closeable
+  custom-class="modal-popup"
+  bind:close="hideJoinModal"
+>
+  <view class="modal-content">
+    <text class="modal-title">加入餐桌</text>
+    
+    <view class="code-input-section">
+      <text class="code-label">请输入6位房间号</text>
+      <view class="code-display">
+        <text 
+          wx:for="{{6}}" 
+          wx:key="index"
+          class="code-char {{roomCode[index] ? 'filled' : ''}}"
+        >
+          {{roomCode[index] || ''}}
+        </text>
+      </view>
+    </view>
+    
+    <view class="keyboard">
+      <view 
+        wx:for="{{['1','2','3','4','5','6','7','8','9','*','0','del']}}" 
+        wx:key="index"
+        class="key {{item === 'del' ? 'delete' : ''}} {{item === '*' ? 'empty' : ''}}"
+        bindtap="onKeyPress"
+        data-key="{{item}}"
+      >
+        <text wx:if="{{item === 'del'}}">⌫</text>
+        <text wx:elif="{{item !== '*'}}">{{item}}</text>
+      </view>
+    </view>
+    
+    <view class="modal-actions">
+      <van-button 
+        type="default" 
+        round 
+        custom-class="modal-btn"
+        bindtap="scanQRCode"
+      >
+        📷 扫码加入
+      </van-button>
+      <van-button 
+        type="primary" 
+        round 
+        custom-class="modal-btn"
+        bindtap="joinTable"
+      >
+        确认加入
+      </van-button>
+    </view>
+  </view>
+</van-popup>
+
+<van-toast id="van-toast" />

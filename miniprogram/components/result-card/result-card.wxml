@@ -1,0 +1,27 @@
+<view class="result-card {{item.direction}} {{revealed ? 'revealed' : 'hidden'}}">
+  <view class="member-section">
+    <image src="{{item.avatarUrl}}" class="avatar" />
+    <view class="info">
+      <text class="name">{{item.nickName}}</text>
+      <view class="tags">
+        <text class="tag coin-tag">{{item.coins}}币</text>
+        <text class="tag {{item.direction === 'decrease' ? 'decrease-tag' : 'increase-tag'}}">
+          {{item.direction === 'decrease' ? '↓减免' : item.direction === 'increase' ? '↑增加' : '无变化'}}
+        </text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="amount-section">
+    <text class="base-amount">基础 ¥{{item.baseAmount}}</text>
+    <text class="adjust-amount {{item.direction}}">
+      {{item.adjustmentAmount >= 0 ? '+' : ''}}{{item.adjustmentAmount}}
+    </text>
+    <text class="final-amount">¥{{item.finalAmount}}</text>
+  </view>
+  
+  <view class="status-section">
+    <text wx:if="{{item.isPaid}}" class="paid">✓ 已转账</text>
+    <text wx:else class="unpaid">待转账</text>
+  </view>
+</view>

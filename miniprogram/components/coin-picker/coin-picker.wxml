@@ -1,0 +1,42 @@
+<view class="coin-picker">
+  <view class="coin-display">
+    <view class="coins-container">
+      <view 
+        wx:for="{{coinList}}" 
+        wx:key="index"
+        class="coin {{index < value ? 'active' : ''}} {{animating && index === value - 1 ? 'animate-bounce' : ''}}"
+      >
+        <text class="coin-icon">🪙</text>
+      </view>
+    </view>
+    <text class="coin-count">当前: {{value}} 颗</text>
+  </view>
+  
+  <view class="coin-controls">
+    <view class="control-btn minus" bindtap="decrease">
+      <text>-</text>
+    </view>
+    <view class="control-value">
+      <text>{{value}}</text>
+    </view>
+    <view class="control-btn plus" bindtap="increase">
+      <text>+</text>
+    </view>
+  </view>
+  
+  <slider 
+    class="coin-slider"
+    min="0" 
+    max="5" 
+    value="{{value}}"
+    block-size="24"
+    activeColor="#FF9500"
+    backgroundColor="#FFD280"
+    bindchange="onSliderChange"
+  />
+  
+  <view class="coin-labels">
+    <text>0</text>
+    <text>5</text>
+  </view>
+</view>

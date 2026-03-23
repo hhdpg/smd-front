@@ -1,0 +1,22 @@
+<view class="member-list">
+  <view class="list-header">
+    <text class="list-title">成员列表</text>
+    <text class="member-count">{{members.length}}人</text>
+  </view>
+  <view class="list-content">
+    <view wx:for="{{members}}" wx:key="userId" class="member-item">
+      <image src="{{item.avatarUrl || item.userInfo.avatarUrl}}" class="member-avatar" />
+      <view class="member-info">
+        <text class="member-name">{{item.nickName || item.userInfo.nickName}}</text>
+        <view class="member-status">
+          <text wx:if="{{item.seatNumber}}" class="tag seat-tag">{{item.seatNumber}}号座</text>
+          <text wx:if="{{item.coins !== undefined && item.coins !== null}}" class="tag coin-tag">{{item.coins}}币</text>
+          <text wx:if="{{item.userId === adminId}}" class="tag admin-tag">管理员</text>
+        </view>
+      </view>
+      <view wx:if="{{showKick && isAdmin && item.userId !== adminId}}" class="member-action" bindtap="onKick" data-user-id="{{item.userId}}">
+        <text class="kick-btn">移出</text>
+      </view>
+    </view>
+  </view>
+</view>
